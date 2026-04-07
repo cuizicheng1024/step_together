@@ -8,3 +8,6 @@ project.config.json.bak
 *.log
 
 「步步有伴」项目说明书.pdf
+
+deploy-toolkit
+deploy-toolkit copy/
