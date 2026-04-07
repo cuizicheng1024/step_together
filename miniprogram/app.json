@@ -1,0 +1,21 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/home/index",
+    "pages/volunteer/activities/index",
+    "pages/volunteer/create-activity/index",
+    "pages/volunteer/activity-detail/index",
+    "pages/runner/activities/index",
+    "pages/runner/activity-detail/index",
+    "pages/my/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "步步有伴",
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#F7F7F7",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

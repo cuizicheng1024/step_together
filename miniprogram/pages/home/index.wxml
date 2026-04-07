@@ -1,0 +1,20 @@
+<view class="container">
+  <view class="card">
+    <view class="title">欢迎</view>
+    <view class="subtle">当前身份：{{roleName}}</view>
+  </view>
+
+  <view class="card" wx:if="{{role === 'volunteer'}}">
+    <button class="btn btn-primary" bindtap="goCreate">发起陪跑活动</button>
+    <button class="btn" bindtap="goVolunteerList">管理我发布的活动</button>
+  </view>
+
+  <view class="card" wx:if="{{role === 'runner'}}">
+    <button class="btn btn-primary" bindtap="goRunnerList">浏览附近活动</button>
+    <button class="btn" bindtap="goMy">我的报名</button>
+  </view>
+
+  <view class="card">
+    <button class="btn" bindtap="goMy">我的资料</button>
+  </view>
+</view>

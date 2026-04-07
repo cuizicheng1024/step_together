@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="card">
+    <view class="subtle">日期</view>
+    <picker mode="date" value="{{dateValue}}" bindchange="onDateChange">
+      <view class="picker">{{dateValue}}</view>
+    </picker>
+
+    <view style="height: 20rpx;"></view>
+    <view class="subtle">时间</view>
+    <picker mode="time" value="{{timeValue}}" bindchange="onTimeChange">
+      <view class="picker">{{timeValue}}</view>
+    </picker>
+
+    <view style="height: 20rpx;"></view>
+    <view class="subtle">地点（公园）</view>
+    <picker mode="selector" range="{{parkNames}}" value="{{parkIndex}}" bindchange="onParkChange">
+      <view class="picker">{{parkNames[parkIndex]}}</view>
+    </picker>
+
+    <view style="height: 20rpx;"></view>
+    <view class="row">
+      <view class="subtle">要求有跑步经验</view>
+      <switch checked="{{requireExperience}}" bindchange="onRequireExperienceChange" />
+    </view>
+  </view>
+
+  <view class="card">
+    <button class="btn btn-primary" bindtap="onSubmit" disabled="{{submitting}}">{{submitting ? '正在提交...' : '发布活动'}}</button>
+  </view>
+</view>

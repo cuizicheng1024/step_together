@@ -1,0 +1,34 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="card">
+    <view class="subtle">加载中...</view>
+  </view>
+
+  <view wx:if="{{!loading && activity}}" class="card">
+    <view class="row">
+      <view class="title" style="margin-bottom: 0;">{{activity.parkName}}</view>
+      <view class="tag {{activity.statusTagClass}}">{{activity.statusText}}</view>
+    </view>
+    <view style="height: 12rpx;"></view>
+    <view class="subtle">时间：{{activity.startTimeText}}</view>
+    <view class="subtle" wx:if="{{activity.requireExperience}}">要求：有跑步经验</view>
+    <view class="subtle" wx:else>要求：无</view>
+  </view>
+
+  <view wx:if="{{!loading && activity}}" class="card">
+    <view class="subtle">志愿者信息（用于联络确认）</view>
+    <view style="height: 12rpx;"></view>
+    <view>昵称：{{activity.volunteerNickName || '未提供'}}</view>
+    <view style="height: 8rpx;"></view>
+    <view>电话：{{activity.volunteerPhone || '未提供'}}</view>
+    <view style="height: 20rpx;"></view>
+    <button class="btn" bindtap="onCallVolunteer" wx:if="{{activity.volunteerPhone}}">拨打电话</button>
+  </view>
+
+  <view wx:if="{{!loading && activity && canJoin}}" class="card">
+    <button class="btn btn-primary" bindtap="onJoin">加入</button>
+  </view>
+
+  <view wx:if="{{!loading && activity && canWithdraw}}" class="card">
+    <button class="btn btn-danger" bindtap="onWithdraw">撤回申请</button>
+  </view>
+</view>

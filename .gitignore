@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+miniprogram_npm/
+
+project.private.config.json
+project.config.json.bak
+
+*.log
+
+「步步有伴」项目说明书.pdf

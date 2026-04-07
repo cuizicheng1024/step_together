@@ -1,0 +1,27 @@
+<view class="container">
+  <view class="card">
+    <view class="title">步步有伴</view>
+    <view class="subtle">帮盲人安全跑步的一束光</view>
+  </view>
+
+  <view class="card">
+    <view class="subtle">选择身份</view>
+    <picker mode="selector" range="{{roleNames}}" value="{{roleIndex}}" bindchange="onRoleChange">
+      <view class="picker">{{roleNames[roleIndex]}}</view>
+    </picker>
+
+    <view style="height: 24rpx;"></view>
+    <view class="subtle">手机号码（用于线下联络）</view>
+    <input class="input" type="number" maxlength="11" placeholder="请输入手机号" value="{{phone}}" bindinput="onPhoneInput" />
+
+    <view style="height: 24rpx;"></view>
+    <view class="row">
+      <view class="subtle">跑步经验</view>
+      <switch checked="{{hasExperience}}" bindchange="onExperienceChange" />
+    </view>
+
+    <view style="height: 24rpx;"></view>
+    <button class="btn btn-primary" bindtap="onLogin">同意并继续登录</button>
+    <view class="subtle" style="margin-top: 16rpx;">登录后将用于匹配与联络确认，不会公开展示给无关用户。</view>
+  </view>
+</view>

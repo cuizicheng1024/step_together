@@ -1,0 +1,53 @@
+<view class="container">
+  <view class="card">
+    <view class="title">我的资料</view>
+    <view class="subtle">昵称：{{user.nickName || '未获取'}}</view>
+  </view>
+
+  <view class="card">
+    <view class="subtle">身份</view>
+    <picker mode="selector" range="{{roleNames}}" value="{{roleIndex}}" bindchange="onRoleChange">
+      <view class="picker">{{roleNames[roleIndex]}}</view>
+    </picker>
+
+    <view style="height: 20rpx;"></view>
+    <view class="subtle">手机号码</view>
+    <input class="input" type="number" maxlength="11" placeholder="请输入手机号" value="{{phone}}" bindinput="onPhoneInput" />
+
+    <view style="height: 20rpx;"></view>
+    <view class="row">
+      <view class="subtle">跑步经验</view>
+      <switch checked="{{hasExperience}}" bindchange="onExperienceChange" />
+    </view>
+
+    <view style="height: 20rpx;"></view>
+    <button class="btn btn-primary" bindtap="onSave" disabled="{{saving}}">{{saving ? '正在保存...' : '保存'}}</button>
+  </view>
+
+  <view class="card">
+    <view class="title">{{listTitle}}</view>
+  </view>
+
+  <view wx:if="{{loadingList}}" class="card">
+    <view class="subtle">加载中...</view>
+  </view>
+
+  <view wx:if="{{!loadingList && activities.length === 0}}" class="card">
+    <view class="subtle">暂无记录</view>
+  </view>
+
+  <block wx:for="{{activities}}" wx:key="_id">
+    <view class="card" bindtap="openActivity" data-id="{{item._id}}">
+      <view class="row">
+        <view style="font-size: 36rpx; font-weight: 600;">{{item.parkName}}</view>
+        <view class="tag {{item.statusTagClass}}">{{item.statusText}}</view>
+      </view>
+      <view style="height: 12rpx;"></view>
+      <view class="subtle">时间：{{item.startTimeText}}</view>
+    </view>
+  </block>
+
+  <view class="card">
+    <button class="btn btn-danger" bindtap="onLogout">退出登录</button>
+  </view>
+</view>

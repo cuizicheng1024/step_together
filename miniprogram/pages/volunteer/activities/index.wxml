@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="card">
+    <button class="btn btn-primary" bindtap="goCreate">发起陪跑活动</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="card">
+    <view class="subtle">加载中...</view>
+  </view>
+
+  <view wx:if="{{!loading && activities.length === 0}}" class="card">
+    <view class="subtle">你还没有发布活动</view>
+  </view>
+
+  <block wx:for="{{activities}}" wx:key="_id">
+    <view class="card" bindtap="openDetail" data-id="{{item._id}}">
+      <view class="row">
+        <view style="font-size: 36rpx; font-weight: 600;">{{item.parkName}}</view>
+        <view class="tag {{item.statusTagClass}}">{{item.statusText}}</view>
+      </view>
+      <view style="height: 12rpx;"></view>
+      <view class="subtle">时间：{{item.startTimeText}}</view>
+      <view class="subtle" wx:if="{{item.requireExperience}}">要求：有跑步经验</view>
+      <view class="subtle" wx:else>要求：无</view>
+    </view>
+  </block>
+</view>

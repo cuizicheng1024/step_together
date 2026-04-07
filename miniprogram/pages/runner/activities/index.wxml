@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="card" wx:if="{{locationDenied}}">
+    <view class="subtle">未获取到定位，将按默认顺序展示活动。</view>
+    <button class="btn" bindtap="requestLocation">重新获取定位</button>
+  </view>
+
+  <view wx:if="{{loading}}" class="card">
+    <view class="subtle">加载中...</view>
+  </view>
+
+  <view wx:if="{{!loading && activities.length === 0}}" class="card">
+    <view class="subtle">暂无可加入的活动</view>
+  </view>
+
+  <block wx:for="{{activities}}" wx:key="_id">
+    <view class="card">
+      <view class="row">
+        <view style="font-size: 36rpx; font-weight: 600;">{{item.parkName}}</view>
+        <view class="subtle" wx:if="{{item.distanceText}}">{{item.distanceText}}</view>
+      </view>
+      <view style="height: 12rpx;"></view>
+      <view class="subtle">时间：{{item.startTimeText}}</view>
+      <view class="subtle" wx:if="{{item.requireExperience}}">要求：有跑步经验</view>
+      <view class="subtle" wx:else>要求：无</view>
+      <view style="height: 20rpx;"></view>
+      <view class="row">
+        <button class="btn" style="flex: 1; margin-right: 16rpx;" bindtap="openDetail" data-id="{{item._id}}">查看详情</button>
+        <button class="btn btn-primary" style="flex: 1;" bindtap="onJoin" data-id="{{item._id}}" data-park="{{item.parkName}}">加入</button>
+      </view>
+    </view>
+  </block>
+</view>

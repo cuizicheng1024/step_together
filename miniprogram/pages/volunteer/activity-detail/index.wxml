@@ -1,0 +1,37 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="card">
+    <view class="subtle">加载中...</view>
+  </view>
+
+  <view wx:if="{{!loading && activity}}" class="card">
+    <view class="row">
+      <view class="title" style="margin-bottom: 0;">{{activity.parkName}}</view>
+      <view class="tag {{activity.statusTagClass}}">{{activity.statusText}}</view>
+    </view>
+    <view style="height: 12rpx;"></view>
+    <view class="subtle">时间：{{activity.startTimeText}}</view>
+    <view class="subtle" wx:if="{{activity.requireExperience}}">要求：有跑步经验</view>
+    <view class="subtle" wx:else>要求：无</view>
+  </view>
+
+  <view wx:if="{{!loading && activity && activity.status === 'PENDING_CONTACT'}}" class="card">
+    <view class="subtle">申请人信息（用于联络确认）</view>
+    <view style="height: 12rpx;"></view>
+    <view>昵称：{{activity.runnerNickName || '未提供'}}</view>
+    <view style="height: 8rpx;"></view>
+    <view>电话：{{activity.runnerPhone || '未提供'}}</view>
+    <view style="height: 20rpx;"></view>
+    <button class="btn btn-primary" bindtap="onConfirmMatched">我已联络并确认出行</button>
+    <button class="btn" bindtap="onCallRunner" wx:if="{{activity.runnerPhone}}">拨打电话</button>
+  </view>
+
+  <view wx:if="{{!loading && activity && activity.status === 'WAITING'}}" class="card">
+    <button class="btn btn-danger" bindtap="onCancel">取消活动</button>
+    <view class="subtle" style="margin-top: 16rpx;">建议取消前先确认是否需要通知对方。</view>
+  </view>
+
+  <view wx:if="{{!loading && activity && (activity.status === 'PENDING_CONTACT' || activity.status === 'MATCHED')}} " class="card">
+    <button class="btn btn-danger" bindtap="onCancel">取消活动</button>
+    <view class="subtle" style="margin-top: 16rpx;">取消会影响对方行程，建议优先电话沟通后再操作。</view>
+  </view>
+</view>
